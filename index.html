@@ -3517,23 +3517,40 @@
   }
 
   let lastHapticTickAt = 0;
+  let hapticBlockedWarned = false;
   function normalizeAndroidVibration(pattern) {
     if (Array.isArray(pattern)) {
-      return pattern.map((v, i) => (i % 2 === 0 ? Math.max(14, Math.round(v * 1.4)) : v));
+      return pattern.map((v, i) => (i % 2 === 0 ? Math.max(18, Math.round(v * 1.5)) : v));
     }
-    const ms = Number(pattern) || 16;
-    return Math.max(14, Math.round(ms < 12 ? ms + 7 : ms * 1.35));
+    const ms = Number(pattern) || 18;
+    return Math.max(18, Math.round(ms < 12 ? ms + 10 : ms * 1.5));
   }
   function haptic(pattern, force = false) {
-    if (!state.vibrateOn) return;
-    if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    if (!state.vibrateOn) return false;
+    if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') {
+      if (force && !hapticBlockedWarned) {
+        hapticBlockedWarned = true;
+        showToast('Нет Vibration API (откройте в Chrome по HTTPS)');
+      }
+      return false;
+    }
     const now = performance.now();
     const isTick = !force && typeof pattern === 'number' && pattern <= 10;
-    if (isTick && now - lastHapticTickAt < 28) return;
+    if (isTick && now - lastHapticTickAt < 28) return false;
     if (isTick) lastHapticTickAt = now;
     try {
-      navigator.vibrate(normalizeAndroidVibration(pattern));
-    } catch (e) {}
+      const ok = navigator.vibrate(normalizeAndroidVibration(pattern));
+      if (!ok && force && !hapticBlockedWarned) {
+        hapticBlockedWarned = true;
+        const proto = (typeof location !== 'undefined' && location.protocol) || '';
+        showToast(proto === 'content:' || proto === 'file:'
+          ? 'Вибрация: откройте по HTTPS (не из файла)'
+          : 'Вибрация отключена в системе или Chrome');
+      }
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
   }
 
   function playKidsSound(kind = 'jump') {
@@ -7510,7 +7527,7 @@
         {
           label: 'Вибрация',
           meta: state.vibrateOn ? 'Вкл' : 'Выкл',
-          action: () => { state.vibrateOn = !state.vibrateOn; if (state.vibrateOn) haptic(20); saveState(); render(); }
+          action: () => { state.vibrateOn = !state.vibrateOn; hapticBlockedWarned = false; if (state.vibrateOn) haptic(25, true); saveState(); render(); }
         },
         {
           label: 'Подсветка экрана',
