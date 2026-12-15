@@ -3520,10 +3520,10 @@
   let hapticBlockedWarned = false;
   function normalizeAndroidVibration(pattern) {
     if (Array.isArray(pattern)) {
-      return pattern.map((v, i) => (i % 2 === 0 ? Math.max(18, Math.round(v * 1.5)) : v));
+      return pattern.map((v, i) => (i % 2 === 0 ? Math.max(5, Math.min(45, Math.round(v))) : Math.max(12, Math.round(v))));
     }
-    const ms = Number(pattern) || 18;
-    return Math.max(18, Math.round(ms < 12 ? ms + 10 : ms * 1.5));
+    const ms = Number(pattern) || 11;
+    return Math.max(5, Math.min(35, Math.round(ms)));
   }
   function haptic(pattern, force = false) {
     if (!state.vibrateOn) return false;
@@ -3535,8 +3535,8 @@
       return false;
     }
     const now = performance.now();
-    const isTick = !force && typeof pattern === 'number' && pattern <= 10;
-    if (isTick && now - lastHapticTickAt < 28) return false;
+    const isTick = !force && typeof pattern === 'number' && pattern <= 9;
+    if (isTick && now - lastHapticTickAt < 26) return false;
     if (isTick) lastHapticTickAt = now;
     try {
       const ok = navigator.vibrate(normalizeAndroidVibration(pattern));
@@ -7527,7 +7527,7 @@
         {
           label: 'Вибрация',
           meta: state.vibrateOn ? 'Вкл' : 'Выкл',
-          action: () => { state.vibrateOn = !state.vibrateOn; hapticBlockedWarned = false; if (state.vibrateOn) haptic(25, true); saveState(); render(); }
+          action: () => { state.vibrateOn = !state.vibrateOn; hapticBlockedWarned = false; if (state.vibrateOn) haptic(15, true); saveState(); render(); }
         },
         {
           label: 'Подсветка экрана',
@@ -9189,7 +9189,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
           if (checkHoldGuard()) return;
           getAudioCtx();
           playButtonClick();
-          haptic(14);
+          haptic(11, true);
           state.selectedIndex = realIdx;
           if (item.action) item.action();
         });
@@ -18592,7 +18592,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
       if (next !== quickDock.idx) {
         quickDock.idx = next;
         playWheelClick();
-        haptic(7);
+        haptic(6);
         renderQuickDock();
       } else {
         uiSound('bump');
@@ -18600,7 +18600,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
       return;
     }
     playWheelClick(dir > 0 ? 1.05 : 0.95);
-    haptic(8);
+    haptic(7);
 
     if (state.view === 'menu') {
       const items = getMenuItems(state.currentMenu);
@@ -18610,7 +18610,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
         state.selectedIndex = next;
         render();
       } else {
-        haptic([6, 18, 6]);
+        haptic([6, 22, 6], true);
         uiSound('bump');
       }
     } else if (state.view === 'coverflow') {
@@ -18653,7 +18653,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
     if (tryGyroResume()) return;
     if (quickDock.open) {
       uiSound('select');
-      haptic(16);
+      haptic(15, true);
       const items = getQuickDockItems();
       const it = items[quickDock.idx];
       if (it && it.action) it.action();
@@ -18661,7 +18661,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
       return;
     }
     if (state.view !== 'nowPlaying') uiSound('select');
-    haptic(16, true);
+    haptic(15, true);
     if (state.view === 'menu') {
       const items = getMenuItems(state.currentMenu);
       const item = items[state.selectedIndex];
@@ -18686,7 +18686,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
   function onMenuButton() {
     if (checkHoldGuard()) return;
     uiSound('back');
-    haptic(14, true);
+    haptic(11, true);
     if (quickDock.open) { closeQuickDock(); return; }
     goBack();
   }
@@ -18802,7 +18802,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
       else if (downZone === 'bottom') {
         if (!checkHoldGuard()) {
           if ((isInputView() && gameInputHandler) || (state.view === 'videoPlayer' && activeVideoEl)) playButtonClick();
-          haptic(15, true);
+          haptic(12, true);
           if (isInputView() && gameInputHandler) gameInputHandler('play', 1);
           else if (state.view === 'videoPlayer' && activeVideoEl) {
             if (activeVideoEl.paused) activeVideoEl.play();
@@ -18812,14 +18812,14 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
       } else if (downZone === 'right') {
         if (!checkHoldGuard()) {
           playButtonClick();
-          haptic(14, true);
+          haptic(11, true);
           if (isInputView() && gameInputHandler) gameInputHandler('next', 1);
           else nextTrack(true);
         }
       } else if (downZone === 'left') {
         if (!checkHoldGuard()) {
           playButtonClick();
-          haptic(14, true);
+          haptic(11, true);
           if (isInputView() && gameInputHandler) gameInputHandler('prev', -1);
           else prevTrack();
         }
