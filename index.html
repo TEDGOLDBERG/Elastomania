@@ -8,7 +8,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="iPod">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0d12">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAFTklEQVR42u3d3WocZRjA8dklV+CRikraxiQQoRZTpHjghdiKHvqB3kJvQfHjUNF6IR6UUCK0ORBqaNNcgbcQTzplEnc3s5uZ2Xmf5/cHodBk7cz8+vSdfXc3k9ff2jqrpCBNnQIBLQEtAS0BLaAloCWgJaCldm1MJhNnQSa0BLQEtAS0gJbKbyPTwf76+x9pL/Rn9z5JcZyTN95+9wxiuIEuEPKd2zfTIj44PEoBOyToJubMiNvgjoZ68uY722FA//LbA5BXhP35p3dDHNMU5rw1z1Pz/AE90oukfOcrBOh6usB8NdQRpvQUZkVCbadQoSr6WY6203nz2g1X+mWnL54v/P36mY9Sn/UIP6FhznU+pi4e1JYcBSw3Zl20f56dpEW8s3W99fKj5GVHmvcUZsZcH/8s1AunXYE2pjDnQh09T9sJaAloCWgJaAEtxSjFu74/vv+vK21CSwVOaJ8+qnnZKZSAloCWgBbQEtAS0FIHpdgp/PP+a670y3YexD4+E1qxJrSdQs3LTqEEtAS0BLSAloCWgJaAloBW4OwUam52CiWgJaAloAW0BLQEtAS0BLQCZ6dQc7NTKAEtAS3lBb3sz7h2HoB2MR3/KAr72XanL55Xm9duQL3g/JjQLprzArSL53xYcriIWg20nULNy06hBLQEtAS0gJaAloCWgJaAVuDsFPbQX4//bv21+7f2RnscJdrYwG84vG2/f8zIgU6IeHtrs/VjHT87Xfj4cAM9KORl8LbF30Re/z/BBnrUkNsgBxvoXiH3ifiy6V3jBntxnrZrgXl7a3NwzLNwN/8MV70ZBTox5jEFtSVHCMjz1tiWICZ00ZhN60smtJ3CMjE3/7zNG8YuJ7X3FMJsUgMNM9RAwww10JchcDxAFz2do178+rgyTukpzBXUQJe/bnbcQFtnOk6gLTUsPYbMTqHmZqfQdDal1z2hzaH+enp8Mvf3drf9vBegC7jDX4R43tcNibvrFzABHfiO/yLmjz58f+7XPnz05Nz39Y26+ao8E1qtIS9CPA/7w0dPXj2GpYibwrXeDK6CeRHutksWN4cJQY9xMq8btQmtpTCO4XGA1srTuWuE9eOZ0iuCnkwmVYn/RcQ8NtQlugg7obPvDma9MbTkENDWzv3fwFlLAy0BLaAloCWgJaCVGrSdwuWqX97ZfD1zH9WPv86Xk9oplCw5+ql+m1GGd2ksU30+or4Ny4Qe4bJjDMsNoKGGGegYdYW67xtNoNVqSneBsfn9pjPQa7sx7AL1UJij3xBWlY8x6BT10+OTczjbfi6HqQz0StOp73ev7G5fP/f65bYTewjMWZ6+DP/po/u39gZ9u1ET5xg/226Z5UaJNiw5BsItN4VF3RyOfbkV/WYwFWiZ0Ka06Qx0aRfZcQIdYkpnK9NxT7Ne3OjTK9tSI/WSIzrqrJjTgo68zsz+hoa0P6ewuYM4xLb40Ji7mM5+TmHBN0ulT7auMVtyDNw3X31RVVVVHRwepUfdJeb6fNbnF2iT2mQGGmqYu2mys/fBWckH8P2PP1dVVVV3bt/s7DGbLzcd481iX5BLX26Y0AVOa1M5+ITua0pfnNTrntYX/2J1jTnCdA4Duk/Us2APhXvWvw59TOUomKsq4DtWDg6POkddI2rCrrH1AXsoyE3MYZYcu+/tn0U5mO9++OnVr/uY1Ism9qrT+7I1ep/r5Cbmb7/+EujssNvgvupNKchA/w/1ULhXQT7UMxWzlhbRMIcGvQh29iJCTgMa7viI04JW/OwUCmgJaAloabnSvqdQJrQEtAS0BLQEtICWgJaAloBW6v4DLO4+52eoSSEAAAAASUVORK5CYII=">
 <title>iPod Click Wheel</title>
@@ -1340,6 +1339,59 @@
     overflow: hidden;
     transition: transform 0.07s ease, box-shadow 0.07s ease;
   }
+  .center-taptic-switch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0.005;
+    cursor: pointer;
+    z-index: 2;
+    border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wheel-taptic-switch {
+    position: absolute;
+    margin: 0;
+    opacity: 0.005;
+    cursor: pointer;
+    z-index: 2;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wheel-taptic-switch.top {
+    top: 0;
+    left: 24%;
+    width: 52%;
+    height: 31%;
+    border-radius: 50% 50% 20% 20%;
+  }
+  .wheel-taptic-switch.bottom {
+    bottom: 0;
+    left: 24%;
+    width: 52%;
+    height: 31%;
+    border-radius: 20% 20% 50% 50%;
+  }
+  .wheel-taptic-switch.left {
+    left: 0;
+    top: 24%;
+    width: 31%;
+    height: 52%;
+    border-radius: 50% 20% 20% 50%;
+  }
+  .wheel-taptic-switch.right {
+    right: 0;
+    top: 24%;
+    width: 31%;
+    height: 52%;
+    border-radius: 20% 50% 50% 20%;
+  }
+  body:not(.ios-taptic) .wheel-taptic-switch,
+  body:not(.ios-taptic) .center-taptic-switch {
+    display: none;
+  }
   .center-btn.pressed {
     transform: scale(0.96);
     box-shadow:
@@ -2061,8 +2113,12 @@
               <path d="M1 3.5h1.5v9H1v-9zm7 0L2.5 8 8 12.5v-9zm6 0L8.5 8 14 12.5v-9z"/>
             </svg>
           </span>
+          <input type="checkbox" switch class="wheel-taptic-switch top" data-zone="top" aria-hidden="true" tabindex="-1">
+          <input type="checkbox" switch class="wheel-taptic-switch right" data-zone="right" aria-hidden="true" tabindex="-1">
+          <input type="checkbox" switch class="wheel-taptic-switch bottom" data-zone="bottom" aria-hidden="true" tabindex="-1">
+          <input type="checkbox" switch class="wheel-taptic-switch left" data-zone="left" aria-hidden="true" tabindex="-1">
         </div>
-        <button class="center-btn" id="centerBtn" aria-label="Выбрать / Действие"></button>
+        <button class="center-btn" id="centerBtn" aria-label="Выбрать / Действие"><input type="checkbox" switch class="center-taptic-switch" id="centerTaptic" aria-hidden="true" tabindex="-1"></button>
       </div>
     </div>
   </main>
@@ -2084,6 +2140,7 @@
   <input type="file" id="myInput" multiple accept="audio/*" hidden>
   <input type="file" id="kidsFolderInput" webkitdirectory directory multiple accept="audio/*" hidden>
   <input type="file" id="kidsFilesInput" multiple accept="audio/*" hidden>
+  <label id="tapticTrigger" for="tapticInput" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0.01;overflow:hidden;z-index:-1;" aria-hidden="true"><input id="tapticInput" type="checkbox" switch tabindex="-1" style="margin:0;"></label>
 
 <script>
 (() => {
@@ -2128,6 +2185,7 @@
     book: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5h5a1.5 1.5 0 0 1 1 .4 1.5 1.5 0 0 1 1-.4h5v10.2H9.3a1 1 0 0 0-.8.4h-1a1 1 0 0 0-.8-.4H2V2.5z"/></svg>',
     music: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M13 2v8.2a2.3 2.3 0 1 1-1.5-2.15V4.8L6 6v5.2A2.3 2.3 0 1 1 4.5 9.05V3.8L13 2z"/></svg>',
     kids: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.9 4.1 4.5.6-3.2 3.1.8 4.5L8 11.6l-4 2.2.8-4.5L1.6 6.2l4.5-.6L8 1.5z"/></svg>',
+    star: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.9 4.1 4.5.6-3.2 3.1.8 4.5L8 11.6l-4 2.2.8-4.5L1.6 6.2l4.5-.6L8 1.5z"/></svg>',
     vinyl: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 2a4.5 4.5 0 0 1 4.5 4.5h-1.2A3.3 3.3 0 0 0 8 4.7V3.5zm0 3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>',
     radio: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-3.2-1.7l1 1a3 3 0 0 0 0 4.4l-1 1a4.5 4.5 0 0 1 0-6.4zm6.4 0a4.5 4.5 0 0 1 0 6.4l-1-1a3 3 0 0 0 0-4.4l1-1zM2.6 2.6l1 1a6.2 6.2 0 0 0 0 8.8l-1 1a7.6 7.6 0 0 1 0-10.8zm10.8 0a7.6 7.6 0 0 1 0 10.8l-1-1a6.2 6.2 0 0 0 0-8.8l1-1z"/></svg>',
     archive: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v2.5H2V3zm1 3.5h10V13H3V6.5zm3 2v1.5h4V8.5H6z"/></svg>',
@@ -3537,7 +3595,16 @@
     osc.stop(now + dur + 0.01);
   }
 
+  const IS_IOS = typeof navigator !== 'undefined' && (
+    /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  );
+  if (IS_IOS && typeof document !== 'undefined' && document.body) {
+    document.body.classList.add('ios-taptic');
+  }
+
   let lastHapticTickAt = 0;
+  let lastTapticAt = 0;
   let hapticBlockedWarned = false;
   function normalizeAndroidVibration(pattern) {
     if (Array.isArray(pattern)) {
@@ -3548,6 +3615,16 @@
   }
   function haptic(pattern, force = false) {
     if (!state.vibrateOn) return false;
+    const now = performance.now();
+    if (IS_IOS) {
+      if (!force && now - lastTapticAt < 32) return false;
+      lastTapticAt = now;
+      const trg = document.getElementById('tapticInput') || document.getElementById('tapticTrigger');
+      if (trg) {
+        try { trg.click(); return true; } catch (e) {}
+      }
+      return false;
+    }
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') {
       if (force && !hapticBlockedWarned) {
         hapticBlockedWarned = true;
@@ -3555,7 +3632,6 @@
       }
       return false;
     }
-    const now = performance.now();
     const isTick = !force && typeof pattern === 'number' && pattern <= 9;
     if (isTick && now - lastHapticTickAt < 26) return false;
     if (isTick) lastHapticTickAt = now;
@@ -4668,7 +4744,7 @@
       if (wasPlaying) htmlAudio.play().catch(() => {});
     }
   }
-  const IS_IOS = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  // IS_IOS hoisted above haptic()
   function ensureGain(forFade = false) {
     if (IS_IOS) return false;
     if (!forFade && state.eqPreset === 'off') return false;
@@ -13808,30 +13884,41 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
 
     gameInputHandler = (ev, val) => {
       if (s.over) {
-        if (ev === 'center' || ev === 'play') resetSnake();
-        return;
+        if (ev === 'center' || ev === 'play') { resetSnake(); return true; }
+        return false;
       }
-      if (ev === 'play' || ev === 'center') {
+      if (ev === 'center') {
         s.paused = !s.paused;
         s.lastStep = performance.now();
         beta0 = state.gyroEnabled ? Math.max(15, Math.min(55, gyroScroll.beta)) : 35;
         playWheelClick(s.paused ? 0.85 : 1.2);
         haptic(8);
-        return;
+        return true;
       }
       if (ev === 'shake') {
         state.snakeGyro = !state.snakeGyro;
         saveState();
         playWheelClick(state.snakeGyro ? 1.25 : 0.85);
         haptic(8);
-        return;
+        return true;
       }
-      if (s.paused) return;
-      if (ev === 'wheel') queueRelative(val > 0 ? 1 : -1);
-      else if (ev === 'next') queueCardinal(0);
-      else if (ev === 'down') queueCardinal(1);
-      else if (ev === 'prev') queueCardinal(2);
-      else if (ev === 'up') queueCardinal(3);
+      if (s.paused) {
+        if (ev === 'play') {
+          s.paused = false;
+          s.lastStep = performance.now();
+          beta0 = state.gyroEnabled ? Math.max(15, Math.min(55, gyroScroll.beta)) : 35;
+          playWheelClick(1.2);
+          haptic(8);
+          return true;
+        }
+        return false;
+      }
+      if (ev === 'wheel') { queueRelative(val > 0 ? 1 : -1); return true; }
+      else if (ev === 'next') { queueCardinal(0); return true; }
+      else if (ev === 'down' || ev === 'play') { queueCardinal(1); return true; }
+      else if (ev === 'prev') { queueCardinal(2); return true; }
+      else if (ev === 'up') { queueCardinal(3); return true; }
+      return false;
     };
 
     function tick(now) {
@@ -14018,7 +14105,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
         gctx.fillText('ПАУЗА', w / 2, h / 2 - 4);
         gctx.font = '10px sans-serif';
         gctx.fillStyle = '#93c5fd';
-        gctx.fillText('Центр / ⏯ — продолжить', w / 2, h / 2 + 13);
+        gctx.fillText('Центр — игра • МЕНЮ — выход', w / 2, h / 2 + 13);
         gctx.textAlign = 'start';
       }
 
@@ -18783,7 +18870,15 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
     downZone = detectZone(m.dx, m.dy);
     menuHoldFired = false;
     clearMenuHold();
-    if (downZone === 'top' && state.view !== 'game' && state.view !== 'pin') {
+    if (downZone === 'top' && state.view === 'game' && state.activeGame === 'snake') {
+      menuHoldTimer = setTimeout(() => {
+        menuHoldTimer = null;
+        if (pointerMoved || checkHoldGuard()) return;
+        menuHoldFired = true;
+        haptic([12, 18, 12], true);
+        onMenuButton();
+      }, 520);
+    } else if (downZone === 'top' && state.view !== 'game' && state.view !== 'pin') {
       menuHoldTimer = setTimeout(() => {
         menuHoldTimer = null;
         if (pointerMoved || checkHoldGuard()) return;
@@ -18844,7 +18939,13 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
       return;
     }
     if (!pointerMoved && downZone) {
-      if (downZone === 'top') onMenuButton();
+      if (downZone === 'top') {
+        if (state.view === 'game' && state.activeGame === 'snake' && gameInputHandler && gameInputHandler('up', 1)) {
+          if (!checkHoldGuard()) { playButtonClick(); haptic(11, true); }
+        } else {
+          onMenuButton();
+        }
+      }
       else if (downZone === 'bottom') {
         if (!checkHoldGuard()) {
           if ((isInputView() && gameInputHandler) || (state.view === 'videoPlayer' && activeVideoEl)) playButtonClick();
@@ -18892,18 +18993,36 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
   }
   window.addEventListener('blur', resetWheelPointer);
   document.addEventListener('visibilitychange', () => { if (document.hidden) resetWheelPointer(); });
+  const wheelTapticSwitches = Array.from(wheelEl.querySelectorAll('.wheel-taptic-switch'));
+  wheelTapticSwitches.forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      if (pointerMoved) e.preventDefault();
+    });
+  });
+  let wheelPointerCaptured = false;
   wheelEl.addEventListener('pointerdown', e => {
     if (activePid !== null) {
       if (e.isPrimary && !pointerActive) resetWheelPointer();
       else return;
     }
-    e.preventDefault();
+    const isWheelTaptic = IS_IOS && !!(e.target && e.target.classList && e.target.classList.contains('wheel-taptic-switch'));
+    if (IS_IOS) wheelTapticSwitches.forEach(sw => { sw.disabled = !state.vibrateOn; });
+    if (!isWheelTaptic) e.preventDefault();
     activePid = e.pointerId;
-    try { wheelEl.setPointerCapture(e.pointerId); } catch (_) {}
+    wheelPointerCaptured = false;
+    if (!isWheelTaptic) {
+      try { wheelEl.setPointerCapture(e.pointerId); wheelPointerCaptured = true; } catch (_) {}
+    }
     handlePointerDown(e.clientX, e.clientY);
   });
   wheelEl.addEventListener('pointermove', e => {
-    if (e.pointerId === activePid) handlePointerMove(e.clientX, e.clientY);
+    if (e.pointerId === activePid) {
+      handlePointerMove(e.clientX, e.clientY);
+      if (pointerMoved && !wheelPointerCaptured) {
+        try { wheelEl.setPointerCapture(e.pointerId); wheelPointerCaptured = true; } catch (_) {}
+      }
+    }
   });
   const endPointer = cancelled => e => {
     if (e.pointerId !== activePid) return;
@@ -18919,8 +19038,13 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
   function clearCenterHold() {
     if (centerHoldTimer) { clearTimeout(centerHoldTimer); centerHoldTimer = null; }
   }
+  const centerTaptic = document.getElementById('centerTaptic');
+  if (centerTaptic) {
+    centerTaptic.addEventListener('click', e => { e.stopPropagation(); });
+  }
   centerBtn.addEventListener('pointerdown', e => {
-    e.preventDefault();
+    if (centerTaptic) centerTaptic.disabled = !(IS_IOS && state.vibrateOn);
+    if (!IS_IOS || !e.target || e.target.id !== 'centerTaptic') e.preventDefault();
     e.stopPropagation();
     getAudioCtx();
     centerBtn.classList.add('pressed');
@@ -19097,7 +19221,7 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
     const got = cacheGet(testKey);
     try { localStorage.removeItem(CACHE_PREFIX + testKey); } catch (e) {}
     ok('CACHE_ROUNDTRIP', Array.isArray(got) && got[0] && got[0].ok === 1);
-    ok('ANDROID_HAPTIC_API', typeof haptic === 'function' && typeof normalizeAndroidVibration === 'function' && !document.getElementById('centerTaptic') && document.querySelectorAll('.wheel-taptic-switch').length === 0);
+    ok('HAPTIC_PLATFORM_API', typeof haptic === 'function' && typeof normalizeAndroidVibration === 'function' && document.querySelectorAll('.wheel-taptic-switch').length === 4 && !!document.getElementById('centerTaptic'));
     ok('LOCAL_MUSIC_PERSISTENCE', typeof loadLocalMusic === 'function' && typeof deleteLocalTrack === 'function' && typeof clearLocalMusic === 'function' && typeof parseMp4Basic === 'function' && typeof saveLastLocalPosition === 'function');
     const menuIdsOk = ['root', 'my_files', 'local', 'local_artists', 'local_del', 'my', 'settings'].every(id => Array.isArray(getMenuItems(id)));
     ok('MENU_RENDER_CHECK', menuIdsOk);
