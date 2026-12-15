@@ -2884,7 +2884,7 @@
     cabaret: { menu: 'Кабаре и водевиль', loading: 'Загрузка...', q: 'mediatype:movies AND (cabaret OR vaudeville OR "music hall") AND (licenseurl:*publicdomain* OR collection:prelinger OR collection:silent_films)', sort: true },
     cartoons: { menu: 'Ретро-мультфильмы', loading: 'Загрузка мультфильмов...', q: 'mediatype:movies AND collection:classic_cartoons' },
     silent: { menu: 'Немое кино', loading: 'Загрузка немого кино...', q: 'mediatype:movies AND collection:silent_films' },
-    noir: { menu: 'Кино-нуар', loading: 'Загрузка нуара...', q: 'mediatype:movies AND collection:film_noir', sort: true },
+    noir: { menu: 'Кино-нуар', loading: 'Загрузка нуара...', q: 'mediatype:movies AND collection:film_noir', fallbackQ: 'mediatype:movies AND ("film noir" OR detective OR mystery) AND format:"MPEG4"', sort: true },
     auteur: {
       menu: 'Авторское и классика', loading: 'Загрузка классики...',
       q: 'mediatype:movies AND (lumiere OR melies OR eisenstein OR vertov OR "fritz lang" OR hitchcock OR nosferatu OR caligari OR "arrival of a train") AND format:"MPEG4"',
@@ -2914,7 +2914,10 @@
     nasa: { menu: 'NASA: космос', loading: 'Загрузка архива NASA...', q: 'mediatype:movies AND collection:nasa', sort: true },
     folkstreams: { menu: 'Фолк-документалки', loading: 'Загрузка Folkstreams...', q: 'mediatype:movies AND collection:folkstreams', sort: true },
     scifi: { menu: 'Фантастика и ужасы', loading: 'Загрузка фантастики...', q: 'mediatype:movies AND collection:SciFi_Horror', sort: true },
-    fashion: { menu: 'Мода и 18+ ретро', loading: 'Ищу показы и ретро 18+...', q: 'mediatype:movies AND ("fashion show" OR lingerie OR swimsuit OR burlesque OR "pin-up" OR striptease OR glamour OR "exploitation") AND format:"MPEG4"', sort: true, rows: 28, metas: 24 },
+    fashion: { menu: 'Мода и 18+ ретро', loading: 'Ищу показы и ретро 18+...', q: 'mediatype:movies AND ("fashion show" OR lingerie OR swimsuit OR burlesque OR "pin-up" OR striptease OR glamour OR "exploitation") AND format:"MPEG4"', fallbackQ: 'mediatype:movies AND (fashion OR glamour OR runway OR swimsuit) AND format:"MPEG4"', sort: true, rows: 28, metas: 24 },
+    burlesque: { menu: 'Бурлеск и пин-ап 18+', loading: 'Ищу бурлеск и пин-ап...', q: 'mediatype:movies AND (burlesque OR "pin-up" OR "pin up" OR showgirl OR glamour OR striptease) AND format:"MPEG4"', fallbackQ: 'mediatype:movies AND (cabaret OR vaudeville OR showgirl OR "pin-up") AND format:"MPEG4"', sort: true, rows: 28, metas: 24 },
+    midnight: { menu: 'Полуночное кино (18+)', loading: 'Ищу полуночное кино...', q: 'mediatype:movies AND (exploitation OR grindhouse OR "b-movie" OR giallo OR cult OR "drive-in") AND format:"MPEG4"', fallbackQ: 'mediatype:movies AND (collection:SciFi_Horror OR thriller OR horror) AND format:"MPEG4"', sort: true, rows: 28, metas: 24 },
+    arthouse18: { menu: 'Артхаус и авангард 18+', loading: 'Ищу артхаус 18+...', q: 'mediatype:movies AND (avant-garde OR surrealist OR erotica OR "french cinema" OR "experimental film") AND format:"MPEG4"', fallbackQ: 'mediatype:movies AND (experimental OR surreal OR "avant garde") AND format:"MPEG4"', sort: true, rows: 28, metas: 24 },
     cats: { menu: 'Котики', loading: 'Ищу видео с котиками...', q: 'mediatype:movies AND ("felix the cat" OR "krazy kat" OR kitten OR kittens OR "cat video") AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons* OR collection:classic_cartoons)', sort: true },
     memes: { menu: 'Мемы и ретро-приколы', loading: 'Ищу приколы и рекламу...', q: 'mediatype:movies AND (funny OR parody OR blooper OR comedy) AND (collection:classic_tv_commercials OR collection:prelinger OR licenseurl:*creativecommons*)', sort: true },
     motivation: { menu: 'Мотивация и преодоление', loading: 'Ищу вдохновляющие видео...', q: 'mediatype:movies AND (motivation OR inspirational OR astronaut OR olympic OR everest OR "space walk") AND (licenseurl:*publicdomain* OR licenseurl:*creativecommons* OR collection:nasa OR collection:prelinger)', sort: true }
@@ -2936,6 +2939,24 @@
       q: 'mediatype:texts AND NOT access-restricted-item:true AND NOT collection:inlibrary AND (format:("Comic Book ZIP" OR "Comic Book RAR") OR collection:webcomicuniverse) AND (science OR space OR "weird fantasy" OR "weird science" OR planet OR rocket OR cosmic OR "strange worlds" OR "unexplored worlds" OR atomic OR mars)',
       fallbackQ: 'mediatype:texts AND NOT access-restricted-item:true AND NOT collection:inlibrary AND collection:comics AND ("planet comics" OR "space adventures" OR "weird fantasy" OR "weird science" OR "strange worlds" OR "space detective" OR rocket OR planet)',
       minPages: 6, requireComicFile: true
+    },
+    pulp_mag: {
+      menu: 'Палп-журналы 1920–50-х', loading: 'Ищу палп-журналы...',
+      q: 'mediatype:texts AND NOT access-restricted-item:true AND NOT collection:inlibrary AND collection:pulpmagazinearchive',
+      fallbackQ: 'mediatype:texts AND NOT access-restricted-item:true AND NOT collection:inlibrary AND ("weird tales" OR "black mask" OR "detective story" OR "pulp magazine")',
+      minPages: 6, requireComicFile: false
+    },
+    vintage_mag: {
+      menu: 'Винтажные журналы XX века', loading: 'Ищу винтажные журналы...',
+      q: 'mediatype:texts AND NOT access-restricted-item:true AND NOT collection:inlibrary AND collection:magazine_rack',
+      fallbackQ: 'mediatype:texts AND NOT access-restricted-item:true AND NOT collection:inlibrary AND (magazine OR "photoplay" OR "vanity fair" OR "illustrated")',
+      minPages: 6, requireComicFile: false
+    },
+    pinup_art: {
+      menu: 'Арт-журналы и пин-ап 18+', loading: 'Ищу арт-журналы и пин-ап...',
+      q: 'mediatype:texts AND NOT access-restricted-item:true AND NOT collection:inlibrary AND ("pin-up" OR glamour OR burlesque OR "art magazine" OR vogue) AND (magazine OR illustrated OR art)',
+      fallbackQ: 'mediatype:texts AND NOT access-restricted-item:true AND NOT collection:inlibrary AND collection:magazine_rack AND (fashion OR art OR photography OR glamour)',
+      minPages: 6, requireComicFile: false
     }
   };
   const RB_TAGS = {
@@ -5641,26 +5662,36 @@
     let fromCache = false;
 
     try {
-      const sRes = await fetch(iaSearchUrl(def.q, def.sort, def.rows || 20, page), { signal: makeTimeoutSignal(10000) });
-      if (!sRes.ok) throw new Error('Video search error');
-      const sJson = await sRes.json();
-      const docs = (sJson.response && sJson.response.docs) || [];
-      const metas = await iaFetchMetas(docs, def.metas || 16);
+      const collectDocs = async (qStr, pgNum) => {
+        const res = await fetch(iaSearchUrl(qStr, def.sort, def.rows || 20, pgNum), { signal: makeTimeoutSignal(10000) });
+        if (!res.ok) return [];
+        const js = await res.json();
+        return (js.response && js.response.docs) || [];
+      };
+      const appendMetas = (metas) => {
+        for (const { doc, files } of metas) {
+          const mp4s = files.filter(f => /\.mp4$/i.test(f.name));
+          const vidFile = mp4s.find(f => !/_512kb/i.test(f.name)) || mp4s[0];
+          if (!vidFile) continue;
+          const vidId = `vid-${mode}-${doc.identifier}`;
+          if (seenIds.has(vidId)) continue;
+          seenIds.add(vidId);
+          videos.push({
+            id: vidId,
+            title: doc.title || doc.identifier,
+            creator: Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || 'Internet Archive'),
+            url: 'https://archive.org/download/' + encodeURIComponent(doc.identifier) + '/' + String(vidFile.name || '').split('/').map(encodeURIComponent).join('/'),
+            fromCache: false
+          });
+        }
+      };
 
-      for (const { doc, files } of metas) {
-        const mp4s = files.filter(f => /\.mp4$/i.test(f.name));
-        const vidFile = mp4s.find(f => !/_512kb/i.test(f.name)) || mp4s[0];
-        if (!vidFile) continue;
-        const vidId = `vid-${mode}-${doc.identifier}`;
-        if (seenIds.has(vidId)) continue;
-        seenIds.add(vidId);
-        videos.push({
-          id: vidId,
-          title: doc.title || doc.identifier,
-          creator: Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || 'Internet Archive'),
-          url: 'https://archive.org/download/' + encodeURIComponent(doc.identifier) + '/' + String(vidFile.name || '').split('/').map(encodeURIComponent).join('/'),
-          fromCache: false
-        });
+      let docs = await collectDocs(def.q, page);
+      if (!docs.length && page > 1) docs = await collectDocs(def.q, 1);
+      if (docs.length) appendMetas(await iaFetchMetas(docs, def.metas || 16));
+      if (videos.length < 4 && def.fallbackQ) {
+        const fbDocs = await collectDocs(def.fallbackQ, 1);
+        if (fbDocs.length) appendMetas(await iaFetchMetas(fbDocs, def.metas || 16));
       }
       state[pgKey] = page;
       if (videos.length) cacheSet(cacheKey, videos.slice(0, 40));
@@ -6133,7 +6164,15 @@
     oldphoto: { menu: 'Старая фотография', src: 'cle', q: 'photograph', type: 'Photograph' },
     nude: {
       menu: 'Ню в искусстве', lock: 'photo_nude',
-      sources: [{ src: 'aic', q: 'nude' }, { src: 'met', q: 'nude', dep: 11 }, { src: 'cle', q: 'nude' }]
+      sources: [{ src: 'aic', q: 'nude' }, { src: 'met', q: 'nude', dep: 11 }, { src: 'cle', q: 'nude' }, { src: 'wiki', q: 'Classical nude painting Louvre' }]
+    },
+    venus: {
+      menu: 'Венера и мифология (Ню)', lock: 'photo_nude',
+      sources: [{ src: 'aic', q: 'venus' }, { src: 'met', q: 'aphrodite', dep: 13 }, { src: 'cle', q: 'bath' }, { src: 'wiki', q: 'Birth of Venus painting' }]
+    },
+    pinup: {
+      menu: 'Винтажный гламур и будуар', lock: 'fashion',
+      sources: [{ src: 'met', q: 'corset', dep: 8 }, { src: 'aic', q: 'boudoir' }, { src: 'cle', q: 'reclining' }, { src: 'wiki', q: 'Vintage pin-up fashion illustration' }]
     },
     vs: {
       menu: "Victoria's Secret: показы", lock: 'fashion',
@@ -6396,10 +6435,14 @@
 
     if (menuId === 'comics') {
       return [
-        ...['classics', 'crime', 'scifi'].map(id => ({
+        ...['classics', 'crime', 'scifi', 'pulp_mag', 'vintage_mag'].map(id => ({
           label: IA_COMICS[id].menu, icon: ICONS.book, arrow: true,
           action: () => { openMenu('cm_' + id); if (state['cm_' + id + 'Status'] === 'idle') loadComics(id); }
         })),
+        {
+          label: IA_COMICS.pinup_art.menu, icon: ICONS.lock, arrow: true,
+          action: gated('fashion', () => { openMenu('cm_pinup_art'); if (state.cm_pinup_artStatus === 'idle') loadComics('pinup_art'); })
+        },
         { label: 'Избранное ★', icon: ICONS.star, arrow: true, meta: state.favs.comics.length ? String(state.favs.comics.length) : '', action: () => openMenu('fav_comics') }
       ];
     }
@@ -6430,6 +6473,7 @@
         { label: 'Мемы', icon: ICONS.photo, arrow: true, action: () => openMenu('photo_memes') },
         { label: 'Мотивация', icon: ICONS.photo, arrow: true, action: () => openMenu('photo_mot') },
         { label: 'Мода и стиль', icon: ICONS.lock, arrow: true, action: gated('fashion', () => openMenu('photo_fashion')) },
+        { label: 'Ню в искусстве (18+)', icon: ICONS.lock, arrow: true, action: gated('photo_nude', () => openMenu('photo_nude')) },
         { label: 'Космос', icon: ICONS.photo, arrow: true, action: () => openMenu('photo_space') },
         { label: 'Архитектура и дизайн', icon: ICONS.photo, arrow: true, action: () => openMenu('photo_arch') },
         { label: 'Живопись и скульптура', icon: ICONS.photo, arrow: true, action: () => openMenu('photo_art') }
@@ -6463,6 +6507,7 @@
     if (menuId === 'photo_space') return phItems(['hubble', 'planets', 'earth', 'astro']);
     if (menuId === 'photo_arch') return phItems(['arch', 'poster', 'objects']);
     if (menuId === 'photo_art') return phItems(['impress', 'ukiyo', 'sculpt', 'oldphoto', 'nude']);
+    if (menuId === 'photo_nude') return phItems(['nude', 'venus', 'pinup']);
     if (menuId === 'lock') {
       return [
         { label: 'Замок', icon: ICONS.lock, meta: state.lockOn ? 'вкл' : 'выкл', action: () => { state.lockOn = !state.lockOn; saveState(); render(); } },
@@ -6564,15 +6609,15 @@
           if (state['v_' + id + 'Status'] === 'idle') loadArchiveVideo(id);
         }
       }));
-      items.splice(3, 0, {
-        label: IA_VIDEO.fashion.menu,
+      items.splice(3, 0, ...['fashion', 'burlesque', 'midnight', 'arthouse18'].map(vid => ({
+        label: IA_VIDEO[vid].menu,
         icon: ICONS.lock,
         arrow: true,
         action: gated('fashion', () => {
-          openMenu('v_fashion');
-          if (state.v_fashionStatus === 'idle') loadArchiveVideo('fashion');
+          openMenu('v_' + vid);
+          if (state['v_' + vid + 'Status'] === 'idle') loadArchiveVideo(vid);
         })
-      });
+      })));
       items.unshift({
         label: 'Трейлеры', icon: ICONS.video, arrow: true, meta: 'HD',
         action: () => {
@@ -7607,6 +7652,7 @@
       photo_space: 'Космос',
       photo_arch: 'Архитектура и дизайн',
       photo_art: 'Живопись и скульптура',
+      photo_nude: 'Ню в искусстве (18+)',
       electronic: 'Электронная музыка',
       electro_curated: 'Кураторская электроника',
       local_artists: 'Исполнители',
@@ -19055,6 +19101,10 @@ MENU — выход|MENU — close|MENU — schließen|MENU — cerrar
     ok('LOCAL_MUSIC_PERSISTENCE', typeof loadLocalMusic === 'function' && typeof deleteLocalTrack === 'function' && typeof clearLocalMusic === 'function' && typeof parseMp4Basic === 'function' && typeof saveLastLocalPosition === 'function');
     const menuIdsOk = ['root', 'my_files', 'local', 'local_artists', 'local_del', 'my', 'settings'].every(id => Array.isArray(getMenuItems(id)));
     ok('MENU_RENDER_CHECK', menuIdsOk);
+    const robotMirrorsOk = ['fashion', 'burlesque', 'midnight', 'arthouse18', 'noir'].every(k => IA_VIDEO[k] && IA_VIDEO[k].fallbackQ) &&
+      ['pulp_mag', 'vintage_mag', 'pinup_art'].every(k => IA_COMICS[k] && IA_COMICS[k].fallbackQ) &&
+      ['nude', 'venus', 'pinup'].every(k => PHOTO_CATS[k] && PHOTO_CATS[k].sources && PHOTO_CATS[k].sources.length >= 4);
+    ok('ARCHIVE_ROBOT_MIRRORS', robotMirrorsOk);
     const passed = checks.every(c => c.pass);
     return { ok: passed, checks };
   };
